@@ -5,9 +5,10 @@ import { jsPDF } from 'jspdf';
 import { ArrowRight, BookOpen, Check, Heart, LockKeyhole, LogOut, Menu, MessageCircle, Moon, Send, ShieldCheck, Sparkles } from 'lucide-react';
 import './style.css';
 
-const url = import.meta.env.VITE_SUPABASE_URL;
-const anon = import.meta.env.VITE_SUPABASE_ANON_KEY;
-const supabase = url && anon ? createClient(url, anon) : null;
+// Supabase public project configuration. Environment variables override these defaults.
+const url = import.meta.env.VITE_SUPABASE_URL || 'https://dtevrevamzrwyzyjxkeq.supabase.co';
+const anon = import.meta.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_WHHQk6ufRdTZ2WjhCs7EHg_iZ-SOEir';
+const supabase = createClient(url, anon);
 const initialContent = {about:'SINGGAH DULU adalah ruang untuk cerita yang ingin didengar. Setiap kisah punya makna, setiap suara layak dihargai.',banner_title:'Ada cerita yang hanya ingin didengar.',banner_text:'Singgah sebentar. Ceritakan semuanya. Kami mendengarkan.',next_episode:'Kisi-kisi episode berikutnya segera hadir.'};
 
 function App(){
