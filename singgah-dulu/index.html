@@ -647,16 +647,31 @@
     };
     function translateApp() {
       const lang = languageSelect?.value || localStorage.getItem('sd_language') || 'id';
-      const dict = uiTranslations[lang];
-      if (!dict) { document.documentElement.lang = lang === 'id' ? 'id' : lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'; return; }
-      let markup = app.innerHTML;
-      for (const [from,to] of Object.entries(dict)) markup = markup.split(from).join(to);
-      app.innerHTML = markup;
-      document.documentElement.lang = lang;
+      const dict = uiTranslations[lang] || {};
+      document.documentElement.lang = lang === 'ar' ? 'ar' : lang;
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      const navMap = dict;
+      // Translate text nodes in place so admin search and other event listeners remain attached.
+      const walker = document.createTreeWalker(app, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      for (const node of nodes) {
+        let value = node.nodeValue;
+        for (const [from,to] of Object.entries(dict)) value = value.split(from).join(to);
+        node.nodeValue = value;
+      }
+      // Translate common form placeholders without changing field values.
+      app.querySelectorAll('[placeholder]').forEach(el => {
+        const original = el.dataset.originalPlaceholder || el.getAttribute('placeholder');
+        if (!el.dataset.originalPlaceholder) el.dataset.originalPlaceholder = original;
+        let value = original;
+        for (const [from,to] of Object.entries(dict)) value = value.split(from).join(to);
+        el.setAttribute('placeholder', value);
+      });
       document.querySelectorAll('header nav button').forEach(btn => {
-        for (const [from,to] of Object.entries(navMap)) if (btn.textContent.includes(from)) btn.textContent = btn.textContent.replace(from,to);
+        if (!btn.dataset.originalLabel) btn.dataset.originalLabel = btn.textContent;
+        let value = btn.dataset.originalLabel;
+        for (const [from,to] of Object.entries(dict)) value = value.split(from).join(to);
+        btn.textContent = value;
       });
     }
     if (languageSelect) {
