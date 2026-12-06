@@ -370,6 +370,95 @@
       .page, .admin { padding: 0 16px; }
       footer { flex-direction: column; gap: 10px; text-align: center; }
     }
+
+    /* SINGGAH DULU responsive refresh: monochrome light/dark themes */
+    :root { color-scheme: light; }
+    html[data-theme="light"] {
+      --bg:#ffffff; --surface:#f7f7f7; --surface-elevated:#eeeeee;
+      --gold:#111111; --gold-dim:rgba(0,0,0,.055); --gold-border:rgba(0,0,0,.22);
+      --text:#101010; --muted:#626262; --line:rgba(0,0,0,.13);
+      --danger:#b42318; --success:#16803c;
+    }
+    html[data-theme="dark"] { color-scheme:dark; }
+    body { background:var(--bg); color:var(--text); }
+    header { background:color-mix(in srgb,var(--bg) 90%,transparent); }
+    .mark { background:var(--gold-dim); }
+    .goldbtn { background:var(--gold); border-color:var(--gold); color:var(--bg); border-radius:8px; }
+    .outline { border-radius:8px; color:var(--text); border-color:var(--line); }
+    .tile,.story,.login,.prompt,.next { background:var(--surface); border-color:var(--line); }
+    .story p { color:var(--text); background:var(--surface-elevated); border-color:var(--line); }
+    input,textarea,select { max-width:100%; }
+    .site-tools { display:flex; align-items:center; gap:9px; }
+    .site-tools select,.theme-toggle,.mobile-toggle {
+      min-height:38px; border:1px solid var(--line); border-radius:8px;
+      background:var(--surface); color:var(--text); padding:8px 10px; font-size:12px;
+    }
+    .theme-toggle { display:inline-flex; align-items:center; gap:7px; white-space:nowrap; }
+    .mobile-toggle { display:none; font-size:18px; }
+    .hero { padding-top:clamp(64px,10vw,110px); }
+    .hero h1 { max-width:850px; overflow-wrap:anywhere; }
+    .page,.admin { width:min(100% - 32px,1050px); }
+    .form,.login { min-width:0; }
+    .row { min-width:0; }
+    .form label { min-width:0; }
+    .form input,.form textarea,.form select { width:100%; min-width:0; }
+    .story-actions .goldbtn { white-space:normal; }
+    .story-actions select { max-width:100%; }
+    .info-banner { overflow-wrap:anywhere; }
+    @media(max-width:760px) {
+      header { height:auto; min-height:68px; padding:12px 16px; gap:10px; flex-wrap:wrap; }
+      header nav { display:none; order:3; width:100%; flex-direction:column; align-items:stretch; gap:8px; padding:10px 0 4px; }
+      header nav.mobile-open { display:flex; }
+      header nav button { width:100%; min-height:42px; text-align:left; }
+      .site-tools { margin-left:auto; gap:6px; }
+      .site-tools select { width:min(42vw,165px); padding:8px 6px; font-size:11px; }
+      .theme-toggle { padding:8px; }
+      .theme-toggle span { display:none; }
+      .mobile-toggle { display:inline-block; }
+      .wrap { padding:0 18px; }
+      .hero { padding:62px 0 54px; min-height:unset; }
+      .hero h1 { font-size:clamp(38px,11vw,58px); line-height:1.12; }
+      .hero p { font-size:15px; line-height:1.75; }
+      .actions { display:flex; flex-wrap:wrap; gap:10px; }
+      .actions button { flex:1 1 180px; justify-content:center; }
+      .quote { padding:42px 18px; }
+      .quote p { font-size:clamp(18px,5vw,23px); }
+      .section { padding:54px 0; }
+      .grid,.row,.stats { grid-template-columns:1fr; }
+      .page,.admin { padding:0 16px; margin-top:42px; }
+      .page h1,.admin h1 { font-size:clamp(36px,10vw,54px); overflow-wrap:anywhere; }
+      .form { gap:16px; }
+      .form input,.form textarea { padding:13px; font-size:16px; }
+      .goldbtn { min-height:44px; }
+      .story { padding:16px; }
+      .story-actions { display:grid; grid-template-columns:1fr; }
+      .story-actions > * { width:100%!important; justify-content:center; }
+      .admin-top { align-items:flex-start; }
+      .stats .card { padding:16px; }
+      footer { padding:22px 16px; text-align:center; flex-direction:column; gap:8px; }
+    }
+    @media(max-width:380px) {
+      .brand { font-size:11px; letter-spacing:1px; gap:7px; }
+      .mark { width:31px; height:31px; }
+      .site-tools select { width:112px; }
+      .hero h1 { font-size:37px; }
+    }
+    html[data-theme="light"] body {
+      background-image:radial-gradient(circle at 15% 0%,rgba(0,0,0,.035),transparent 40%);
+    }
+    html[data-theme="light"] header { background:rgba(255,255,255,.92); }
+    html[data-theme="light"] .quote { background:#f5f5f5; }
+    html[data-theme="light"] .tile,html[data-theme="light"] .story,html[data-theme="light"] .login { box-shadow:0 8px 28px rgba(0,0,0,.035); }
+    html[data-theme="light"] .story p { color:#222; }
+    html[data-theme="light"] .form input,html[data-theme="light"] .form textarea,html[data-theme="light"] .form select,html[data-theme="light"] .search,html[data-theme="light"] .login input {
+      background:#fff; color:#111; border-color:#d8d8d8;
+    }
+    html[data-theme="light"] .form input::placeholder,html[data-theme="light"] .form textarea::placeholder { color:#888; }
+    html[data-theme="light"] .consent,html[data-theme="light"] .note { color:#555; }
+    html[data-theme="light"] .prompt { background:#f5f5f5; }
+    html[data-theme="light"] .chips button { background:#fff; color:#222; border-color:#ddd; }
+    html[data-theme="light"] .success { color:#111; }
+
   </style>
 </head>
 <body>
@@ -383,6 +472,13 @@
       <button class="nav-link" id="nav-about" onclick="go('about')">Tentang</button>
       <button class="goldbtn" onclick="go('submit')">Kirim Cerita ↗</button>
     </nav>
+    <div class="site-tools">
+      <select id="languageSelect" aria-label="Pilih bahasa" title="Pilih bahasa">
+        <option value="id">Bahasa Indonesia</option><option value="en">English</option><option value="ar">العربية</option><option value="ko">한국어</option><option value="min">Minangkabau · Padang</option><option value="su">Basa Sunda</option><option value="lamp">Bahasa Lampung</option><option value="ban">Bahasa Banjar · Kalimantan</option><option value="jv">Basa Jawa</option>
+      </select>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Ganti tema">☾ <span>Mode gelap</span></button>
+      <button id="mobileToggle" class="mobile-toggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+    </div>
   </header>
 
   <div id="app"></div>
@@ -448,6 +544,128 @@
       page = detectRoute();
       render();
     });
+
+
+    // Theme preference (default: clean white/black; dark mode is optional).
+    const themeButton = document.getElementById('themeToggle');
+    const languageSelect = document.getElementById('languageSelect');
+    const mobileToggle = document.getElementById('mobileToggle');
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem('sd_theme', theme);
+      if (themeButton) themeButton.innerHTML = theme === 'dark' ? '☀ <span>Mode terang</span>' : '☾ <span>Mode gelap</span>';
+    }
+    setTheme(localStorage.getItem('sd_theme') || 'light');
+    if (themeButton) themeButton.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+    if (mobileToggle) mobileToggle.addEventListener('click', () => {
+      const nav = document.querySelector('header nav');
+      const open = nav.classList.toggle('mobile-open');
+      mobileToggle.setAttribute('aria-expanded', String(open));
+      mobileToggle.textContent = open ? '✕' : '☰';
+    });
+
+    const uiTranslations = {
+      en: {
+        'Beranda':'Home','Tentang':'About','Kirim Cerita':'Submit a story','Masukkan Cerita Anda':'Share your story',
+        'Tentang Singgah Dulu':'About SINGGAH DULU','ALUR CERITA':'HOW IT WORKS','Ceritakan':'Tell your story',
+        'Kami Memahami':'We listen','Jadi Karakter':'Bring it to life','Kisah berikutnya':'Coming next',
+        'TENTANG KAMI':'ABOUT US','Tempat untuk':'A place to','Masukkan':'Share your','cerita Anda.':'story.',
+        'KAMI SIAP MENDENGAR':'WE ARE LISTENING','Nama lengkap / Panggilan':'Full name / Preferred name',
+        'Email aktif':'Email address','Nomor WhatsApp / HP':'WhatsApp / Phone number','Judul cerita':'Story title',
+        'Ceritakan kisahmu':'Your story','Pemantik Cerita (Opsional)':'Writing prompts (Optional)',
+        'Jawaban / detail tambahan':'Additional details (optional)','Kirim Cerita dengan Aman':'Submit your story securely',
+        'CERITA TELAH DITERIMA':'STORY RECEIVED','Terima kasih telah':'Thank you for stopping by',
+        'Kembali ke Beranda':'Back to home','RUANG PENGELOLA':'ADMIN SPACE','Panel':'Admin',
+        'Login Administrator':'Administrator login','Daftar Kiriman Narasumber':'Story submissions',
+        'Kelola Banner & Konten Halaman Depan':'Manage homepage content','Simpan Perubahan Halaman':'Save homepage changes',
+        'Sertifikat PDF':'Certificate PDF','Cetak / Simpan sebagai PDF':'Print / Save as PDF'
+      },
+      ar: {
+        'Beranda':'الرئيسية','Tentang':'من نحن','Kirim Cerita':'أرسل قصتك','Masukkan Cerita Anda':'شارك قصتك',
+        'ALUR CERITA':'كيف نعمل','Ceritakan':'احكِ قصتك','Kami Memahami':'نستمع إليك','Jadi Karakter':'نحوّلها إلى حكاية',
+        'TENTANG KAMI':'معلومات عنا','KAMI SIAP MENDENGAR':'نحن هنا للاستماع','Nama lengkap / Panggilan':'الاسم الكامل',
+        'Email aktif':'البريد الإلكتروني','Nomor WhatsApp / HP':'رقم الهاتف','Judul cerita':'عنوان القصة',
+        'Ceritakan kisahmu':'اكتب قصتك','Pemantik Cerita (Opsional)':'أسئلة مساعدة (اختياري)',
+        'Kirim Cerita dengan Aman':'أرسل قصتك بأمان','CERITA TELAH DITERIMA':'تم استلام القصة',
+        'Kembali ke Beranda':'العودة للرئيسية','Login Administrator':'تسجيل دخول المسؤول',
+        'Sertifikat PDF':'شهادة PDF'
+      },
+      ko: {
+        'Beranda':'홈','Tentang':'소개','Kirim Cerita':'이야기 보내기','Masukkan Cerita Anda':'이야기를 들려주세요',
+        'ALUR CERITA':'이용 방법','Ceritakan':'이야기하기','Kami Memahami':'귀 기울이기','Jadi Karakter':'이야기로 만들기',
+        'TENTANG KAMI':'소개','KAMI SIAP MENDENGAR':'이야기를 듣겠습니다','Nama lengkap / Panggilan':'이름',
+        'Email aktif':'이메일','Nomor WhatsApp / HP':'전화번호','Judul cerita':'이야기 제목',
+        'Ceritakan kisahmu':'당신의 이야기','Pemantik Cerita (Opsional)':'이야기 도움말 (선택)',
+        'Kirim Cerita dengan Aman':'안전하게 보내기','CERITA TELAH DITERIMA':'이야기를 받았습니다',
+        'Kembali ke Beranda':'홈으로','Login Administrator':'관리자 로그인','Sertifikat PDF':'PDF 인증서'
+      },
+      min: {
+        'Beranda':'Muko','Tentang':'Tentang','Kirim Cerita':'Kirim carito','Masukkan Cerita Anda':'Ceritokan carito Ang',
+        'ALUR CERITA':'JALAN CARITO','Ceritakan':'Ceritokan','Kami Memahami':'Kami mandanga','Jadi Karakter':'Jadi carito',
+        'TENTANG KAMI':'TENTANG KAMI','KAMI SIAP MENDENGAR':'Kami siap mandanga','Nama lengkap / Panggilan':'Namo lengkap',
+        'Email aktif':'Email','Nomor WhatsApp / HP':'Nomor HP','Judul cerita':'Judul carito',
+        'Ceritakan kisahmu':'Ceritokan carito Ang','Pemantik Cerita (Opsional)':'Pambantu carito (opsional)',
+        'Kirim Cerita dengan Aman':'Kirim carito jo aman','CERITA TELAH DITERIMA':'Carito alah tarimo',
+        'Kembali ke Beranda':'Baliak ka muko','Sertifikat PDF':'Sertifikat PDF'
+      },
+      su: {
+        'Beranda':'Imah','Tentang':'Ngeunaan','Kirim Cerita':'Kirim carita','Masukkan Cerita Anda':'Bagikeun carita anjeun',
+        'ALUR CERITA':'KUMAHA CARANA','Ceritakan':'Caritakeun','Kami Memahami':'Urang ngaregepkeun','Jadi Karakter':'Jadi carita',
+        'TENTANG KAMI':'NGEUNAAN KAMI','KAMI SIAP MENDENGAR':'URANG SIAP NGAREGEPKEUN','Nama lengkap / Panggilan':'Ngaran lengkep',
+        'Email aktif':'Surélék','Nomor WhatsApp / HP':'Nomer telepon','Judul cerita':'Judul carita',
+        'Ceritakan kisahmu':'Caritakeun carita anjeun','Pemantik Cerita (Opsional)':'Pituduh carita (pilihan)',
+        'Kirim Cerita dengan Aman':'Kirim carita kalayan aman','CERITA TELAH DITERIMA':'Carita parantos ditampi',
+        'Kembali ke Beranda':'Balik ka imah','Sertifikat PDF':'Sertipikat PDF'
+      },
+      lamp: {
+        'Beranda':'Laman Utama','Tentang':'Tentang','Kirim Cerita':'Kirim Cerita','Masukkan Cerita Anda':'Bagiken Cerita Niku',
+        'ALUR CERITA':'CARO CERITA','Ceritakan':'Ceritoken','Kami Memahami':'Kami Ngerungu','Jadi Karakter':'Jadi Cerita',
+        'TENTANG KAMI':'TENTANG KAMI','KAMI SIAP MENDENGAR':'KAMI SIAP NGERUNGU','Nama lengkap / Panggilan':'Gham lengkap',
+        'Email aktif':'Email','Nomor WhatsApp / HP':'Nomor HP','Judul cerita':'Judul cerita',
+        'Ceritakan kisahmu':'Ceritoken kisah niku','Pemantik Cerita (Opsional)':'Pancingan cerita (pilihan)',
+        'Kirim Cerita dengan Aman':'Kirim cerita sai aman','CERITA TELAH DITERIMA':'Cerita ghadu ditarimo',
+        'Kembali ke Beranda':'Mulang ka laman utama','Sertifikat PDF':'Sertifikat PDF'
+      },
+      ban: {
+        'Beranda':'Halaman Muka','Tentang':'Tentang','Kirim Cerita':'Kirim Kisah','Masukkan Cerita Anda':'Kisahkan Cerita Pian',
+        'ALUR CERITA':'CARA KISAH','Ceritakan':'Kisahkan','Kami Memahami':'Kami Mendangar','Jadi Karakter':'Jadi Kisah',
+        'TENTANG KAMI':'TENTANG KAMI','KAMI SIAP MENDENGAR':'KAMI SIAP MENDANGAR','Nama lengkap / Panggilan':'Ngaran lengkap',
+        'Email aktif':'Email','Nomor WhatsApp / HP':'Nomor HP','Judul cerita':'Judul kisah',
+        'Ceritakan kisahmu':'Kisahkan kisah pian','Pemantik Cerita (Opsional)':'Pambantu kisah (pilihan)',
+        'Kirim Cerita dengan Aman':'Kirim kisah lawan aman','CERITA TELAH DITERIMA':'Kisah sudah ditarima',
+        'Kembali ke Beranda':'Bulik ka halaman muka','Sertifikat PDF':'Sertifikat PDF'
+      },
+      jv: {
+        'Beranda':'Ngarep','Tentang':'Babagan','Kirim Cerita':'Kirim crita','Masukkan Cerita Anda':'Critakna critamu',
+        'ALUR CERITA':'CARANE','Ceritakan':'Critakna','Kami Memahami':'Kita ngrungokake','Jadi Karakter':'Dadi crita',
+        'TENTANG KAMI':'BABAGAN KAMI','KAMI SIAP MENDENGAR':'KITA SIAP NGRUNGOKAKE','Nama lengkap / Panggilan':'Jeneng lengkap',
+        'Email aktif':'Email','Nomor WhatsApp / HP':'Nomer HP','Judul cerita':'Irah-irahan crita',
+        'Ceritakan kisahmu':'Critakna critamu','Pemantik Cerita (Opsional)':'Pitakon pambiyantu (opsional)',
+        'Kirim Cerita dengan Aman':'Kirim crita kanthi aman','CERITA TELAH DITERIMA':'Crita wis ditampa',
+        'Kembali ke Beranda':'Bali menyang ngarep','Sertifikat PDF':'Sertifikat PDF'
+      }
+    };
+    function translateApp() {
+      const lang = languageSelect?.value || localStorage.getItem('sd_language') || 'id';
+      const dict = uiTranslations[lang];
+      if (!dict) { document.documentElement.lang = lang === 'id' ? 'id' : lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'; return; }
+      let markup = app.innerHTML;
+      for (const [from,to] of Object.entries(dict)) markup = markup.split(from).join(to);
+      app.innerHTML = markup;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      const navMap = dict;
+      document.querySelectorAll('header nav button').forEach(btn => {
+        for (const [from,to] of Object.entries(navMap)) if (btn.textContent.includes(from)) btn.textContent = btn.textContent.replace(from,to);
+      });
+    }
+    if (languageSelect) {
+      languageSelect.value = localStorage.getItem('sd_language') || 'id';
+      languageSelect.addEventListener('change', () => {
+        localStorage.setItem('sd_language', languageSelect.value);
+        render();
+      });
+    }
 
     async function init() {
       if (db) {
@@ -645,6 +863,7 @@
       } else if (page === 'admin') {
         renderAdmin();
       }
+      translateApp();
     }
 
     window.pickPrompt = text => {
@@ -824,6 +1043,7 @@
 
           <section class="admin-section">
             <h2>Daftar Kiriman Narasumber</h2>
+            <p class="note">Untuk membuat sertifikat, pilih tombol <b>Unduh Sertifikat PDF</b> pada kartu cerita. Jendela cetak akan terbuka; pilih “Simpan sebagai PDF”.</p>
             <input class="search" id="search" placeholder="Cari berdasarkan nama, email, no HP, atau judul cerita...">
             <div id="storyList" style="margin-top:16px;"></div>
           </section>
@@ -894,7 +1114,7 @@
                 <option value="ditolak" ${status === 'ditolak' ? 'selected' : ''}>Status: Ditolak</option>
               </select>
               ${waPhone ? `<a class="outline" style="text-decoration:none;" href="https://wa.me/${waPhone}" target="_blank" rel="noopener">Hubungi WA ↗</a>` : ''}
-              <button class="goldbtn" style="padding:9px 15px; font-size:12.5px;" onclick="certificate('${s.id}')">Sertifikat PDF</button>
+              <button class="goldbtn" style="padding:9px 15px; font-size:12.5px;" onclick="certificate('${s.id}')">Unduh Sertifikat PDF</button>
             </div>
           </article>
         `;
@@ -1013,7 +1233,7 @@
     </div>
   </div>
   <div class="print-bar">
-    <button class="print-btn" onclick="window.print()">Cetak / Simpan sebagai PDF</button>
+    <button class="print-btn" onclick="window.print()">Unduh / Cetak Sertifikat PDF</button>
   </div>
 </body>
 </html>`;
