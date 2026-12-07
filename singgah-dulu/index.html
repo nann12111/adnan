@@ -528,10 +528,10 @@
     <nav>
       <button class="nav-link" id="nav-home" onclick="go('home')">Beranda</button>
       <button class="nav-link" id="nav-about" onclick="go('about')">Tentang</button>
-      <button class="nav-link" onclick="document.getElementById('how-it-works')?.scrollIntoView({behavior:'smooth'})">Cara Kerja</button>
-      <button class="nav-link" onclick="document.getElementById('episodes')?.scrollIntoView({behavior:'smooth'})">Episode</button>
-      <button class="nav-link" onclick="document.getElementById('faq')?.scrollIntoView({behavior:'smooth'})">FAQ</button>
-      <button class="nav-link" onclick="document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})">Kontak</button>
+      <button class="nav-link" onclick="goSection('how-it-works')">Cara Kerja</button>
+      <button class="nav-link" onclick="goSection('episodes')">Episode</button>
+      <button class="nav-link" onclick="goSection('faq')">FAQ</button>
+      <button class="nav-link" onclick="goSection('contact')">Kontak</button>
       <button class="goldbtn" onclick="go('submit')">Kirim Cerita ↗</button>
     </nav>
     <div class="site-tools">
@@ -581,7 +581,7 @@
       banner_title: 'Ada cerita yang hanya ingin <em>didengar.</em>',
       banner_text: 'Singgah sebentar. Titipkan kisahmu di sini—biarkan kami merangkainya menjadi cerita berkarakter yang menemani banyak orang.',
       next_episode: 'Episode berikutnya sedang disiapkan: Kisah tentang seseorang yang pulang paling akhir demi menjaga senyum keluarganya.',
-      tiktok_url: 'https://www.tiktok.com/@singgahdulu',
+      tiktok_url: '',
       whatsapp_number: '',
       contact_email: '',
       instagram_url: '',
@@ -606,6 +606,13 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     window.go = go;
+    window.goSection = id => {
+      if (page !== 'home') { go('home'); setTimeout(() => document.getElementById(id)?.scrollIntoView({behavior:'smooth'}), 80); }
+      else document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+      document.querySelector('header nav')?.classList.remove('mobile-open');
+      mobileToggle?.setAttribute('aria-expanded','false');
+      if (mobileToggle) mobileToggle.textContent = '☰';
+    };
 
     window.addEventListener('popstate', () => {
       page = detectRoute();
